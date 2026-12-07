@@ -35,3 +35,16 @@ and `main` is untouched.
 1. Review the branches above; merge them into `develop` (CTO merge, board keeps `main`).
 2. Write the feasibility note from the findings doc, then continue week-2 work from
    `sdk-hardening-plan` on COM-4.
+
+## ⏸ Track paused — 2026-12-07
+
+Board decision: while the Claude/Codex plans are $20, this SDK is **paused**; only the Go
+SDK + near-cli-go continue. Nothing was merged, nothing was deleted, `main` is untouched.
+All week-1 branches listed above are on GitHub and stay there unchanged.
+
+To resume: reopen the paused tasks (backlog on COM-4), review the branches above, merge
+them into `develop`, then continue from `sdk-hardening-plan` on COM-4.
+
+Branch heads at pause: `docs/COM-25-build-findings` 5e0b428 (COM-25),
+`docs/feasibility-embedded-swift` 0dcce8b (COM-26, verdict GO/beta, not yet run on nearcore),
+`ci/COM-19-git-identity-check` 7a69848 (COM-19).
