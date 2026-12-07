@@ -181,6 +181,14 @@ contract size limit is far away (MBs), but size affects deploy cost.
 - The committed `build/main.wasm` (588 bytes, imports `env.input` and
   `env.log_utf8`) matches what 6.4.3 produces from the README commands. Build
   outputs should not be in git, though; removing them is follow-up S4.
-- The sibling build-reproduction task (`docs/FINDINGS-build.md`) had not
-  published results at the time of writing. If it reports a different
-  toolchain or result, this note will be updated.
+- The sibling build reproduction (COM-25, `docs/FINDINGS-build.md`, branch
+  `docs/COM-25-build-findings`) agrees on the toolchain gap (Xcode has no
+  wasm stdlib and no `wasm-ld`), the 8 default CPU features and the clean
+  README-path module (560 bytes with swift.org 6.4.2). It reports that
+  `swift build` is **not** usable, because it tried the `wasm-embedded`
+  Swift SDK, which targets `wasip1` and adds `_start` plus WASI imports.
+  This note agrees about that SDK (section 2). The SwiftPM build in section 6
+  avoids it: it uses the toolchain's own `wasm32-unknown-none-wasm` stdlib
+  through `--triple` and `toolset.json`, with no Swift SDK installed. COM-25
+  used 6.4.2-RELEASE and this note used 6.4.3-RELEASE; both work, and the
+  SDK should pin one (proposed: 6.4.3).
